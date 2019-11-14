@@ -9,9 +9,41 @@ The algorithm for this problem is compare the first left (if exist) significant 
 
 The desicion is work with moving of leftIndex and rightIndex in "while"-loop with "while"-loops inside to find next significant letters. 
 You can see code of this implementaion in extension method IsPalindrome(this string input)
+```c#
 
+    public static bool IsPalindrome(this string input)
+    {
+        var letterCount = input.Count(x => x.IsLetter());
+        if (letterCount == 0 || letterCount == 1) return true;
+        var leftIndex = 0;
+        var rightIndex = input.Count() - 1;
 
+        while (leftIndex <= rightIndex)
+        {
+            while (leftIndex < input.Count() && !input[leftIndex].IsLetter())
+            {
+                leftIndex++;
+            }
+            while (rightIndex > InvalidIndex && !input[rightIndex].IsLetter())
+            {
+                rightIndex--;
+            }
+            if (leftIndex != input.Count() && rightIndex != InvalidIndex)
+            {
+                if (input[rightIndex].ToLower() != input[leftIndex].ToLower())
+                {
+                    return false;
+                }
+            }
+            leftIndex++;
+            rightIndex--;
+        }
+        return true;
+    }
+```
 
-
-This desicion has taken about forty minutes. I think it's too long time for this simple problem.
+It has O(n) time comlexity and O(1) memory usage. What may be better? So that is pretty optimized. This desicion has taken about forty minutes. I think it's too long time to code for this simple problem. There are too many pitfalls.
+Let's start with enumerating drawbacks of this low level, procedure-style implementation.
+Firstly, there is index handling. It's dangerous and very dangerous. So it was my first mistake.
+Then, while-loop inside while-loop! What may more complicated and "infinitive". You must be very attentive to 
 
