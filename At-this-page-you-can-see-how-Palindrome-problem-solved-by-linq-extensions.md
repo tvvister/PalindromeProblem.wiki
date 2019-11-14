@@ -45,7 +45,29 @@ Let's start with enumerating drawbacks of this low level, procedure-style implem
 Firstly, there is index handling. It's dangerous and very dangerous, becouse of IndexOutOfRangeException. So it was my first mistake.
 Then, while-loop inside while-loop! What may more complicated and adjacent to "infinity". You must be very attentive to condition of loops endings. And this was second mistake.
 The next disadvantage is several places of index changing. The last one has been skipped by me. And so it was third error.
+I will glad to see more safe and simple low level, index-based implementation.
 
+But after some speculations about these drawbacks I can suggest the same algorithm with high level, declarative implementaion. So no index, no while. Enumerable and LINQ will help us.
+```c#
+public static bool IsPalindromeSimple(this string input)
+{
+    var halfLetterCount = input.Count(x => x.IsLetter()) / 2;
+
+    var leftHalfChars = input
+        .Where(ch => ch.IsLetter())
+        .Take(halfLetterCount);
+
+    var rightHalfChars = input
+        .Where(ch => ch.IsLetter())
+        .Reverse()
+        .Take(halfLetterCount);
+
+    return leftHalfChars
+        .Zip(rightHalfChars, (left, right) => left.ToLower() == right.ToLower())
+        .All(x => x);
+}
+```
+It has same perfomance properties that previous one, but there are no complicated, unsafe places. And in my opinion it's logically clear.
 
 
 
