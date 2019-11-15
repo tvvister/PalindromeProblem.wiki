@@ -1,15 +1,15 @@
 ``Welcome to the PalindromeProblem wiki!
 # Palindrome Problem
-The repository is created for purposes of show simplicity of linq method
+The repository is created for purposes of show simplicity of linq method.
 This method will be demonstrated in application of solving classic programming palindrome problem.
 As for the problem in details, it answers the question whether string is palindrome. Accoding to https://en.wikipedia.org/wiki/Palindrome palinrome is a word, number, phrase, or other sequence of characters which reads the same backward as forward
 Palindrome samples: "abbba", "Nan", "SaaS"
 But there more complex samples: "mam is not'ton! Si Mam?"
 
-The algorithm for this problem compares the first left (if exist) significant letter with the first right (if exist) significant letter, then the second left significant letter with the second right significant letter, and so on before "left" and "right" doesn't reach the "middle".
+The algorithm for this problem compares the first left (if exists) significant letter with the first right (if exists) significant letter, then the second left significant letter with the second right significant letter, and so on before "left" and "right" doesn't reach the "middle".
 
 The decision is work with moving of leftIndex and rightIndex in "while"-loop with "while"-loops inside to find next significant letters. 
-You can see code of this implementaion in extension method IsPalindrome(this string input)
+You can see code of this implementation in extension method IsPalindrome(this string input)
 ```c#
 public static bool IsPalindrome(this string input)
 {
@@ -41,7 +41,7 @@ public static bool IsPalindrome(this string input)
 	return true;
 }    
 ```
-It has O(n) time comlexity and O(1) memory usage. What may be better? So that is pretty optimized. This decision has taken about forty minutes. I think it's too long time to code for this simple problem. There are too many pitfalls.
+It has O(n) time comlexity and O(1) memory usage. What may be better? So that is pretty optimized. But in some case it makes useless work. This decision has taken about forty minutes. I think it's too long time to code for this simple problem. There are too many pitfalls.
 Let's start with enumerating drawbacks of this low level, procedure-style implementation.
 Firstly, there is index handling. It's dangerous and very dangerous, becouse of IndexOutOfRangeException. So it was my first mistake.
 Then, while-loop inside while-loop! What may more complicated and adjacent to "infinity". You must be very attentive to condition of loops endings. And this was second mistake.
