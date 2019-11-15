@@ -41,7 +41,7 @@ public static bool IsPalindrome(this string input)
 	return true;
 }    
 ```
-It has O(n) time comlexity and O(1) memory usage. What may be better? So that is pretty optimized. This desicion has taken about forty minutes. I think it's too long time to code for this simple problem. There are too many pitfalls.
+It has O(n) time comlexity and O(1) memory usage. What may be better? So that is pretty optimized. This decision has taken about forty minutes. I think it's too long time to code for this simple problem. There are too many pitfalls.
 Let's start with enumerating drawbacks of this low level, procedure-style implementation.
 Firstly, there is index handling. It's dangerous and very dangerous, becouse of IndexOutOfRangeException. So it was my first mistake.
 Then, while-loop inside while-loop! What may more complicated and adjacent to "infinity". You must be very attentive to condition of loops endings. And this was second mistake.
