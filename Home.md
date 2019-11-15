@@ -1,4 +1,4 @@
-Welcome to the PalindromeProblem wiki!
+``Welcome to the PalindromeProblem wiki!
 # Palindrome Problem
 The repository is created for purposes of show simplicity of linq method
 This method will be demonstrated in application of solving classic programming palindrome problem.
@@ -8,7 +8,7 @@ But there more complex samples: "mam is not'ton! Si Mam?"
 
 The algorithm for this problem compares the first left (if exist) significant letter with the first right (if exist) significant letter, then the second left significant letter with the second right significant letter, and so on before "left" and "right" doesn't reach the "middle".
 
-The desicion is work with moving of leftIndex and rightIndex in "while"-loop with "while"-loops inside to find next significant letters. 
+The decision is work with moving of leftIndex and rightIndex in "while"-loop with "while"-loops inside to find next significant letters. 
 You can see code of this implementaion in extension method IsPalindrome(this string input)
 ```c#
 public static bool IsPalindrome(this string input)
